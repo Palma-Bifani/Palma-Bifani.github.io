@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Hash routing for direct tab activation
     const handleHashTabs = () => {
         const hash = window.location.hash.substring(1);
-        const validTabs = ['home', 'cv', 'research', 'publications', 'scientific-blog', 'blog', 'contact'];
+        const validTabs = ['home', 'research', 'publications', 'scientific-blog', 'blog', 'contact'];
         if (hash && validTabs.includes(hash)) {
             window.switchTab(hash);
         }

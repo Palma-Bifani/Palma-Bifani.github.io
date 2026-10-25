@@ -81,7 +81,6 @@
         <div class="logo" onclick="switchTab('home')" style="cursor: pointer;">Paulina Palma Bifani</div>
         <ul class="nav-links">
             <li class="active" data-tab="home">Home</li>
-            <li data-tab="cv">CV</li>
             <li data-tab="research">Research</li>
             <li data-tab="publications">Publications</li>
             <li data-tab="scientific-blog">Scientific Blog</li>
@@ -103,8 +102,7 @@
                     <h1>Astrophysicist</h1>
                     <p class="subtitle">Investigating Exoplanetary Atmospheres</p>
                     <div class="cta-buttons">
-                        <button class="btn-primary" onclick="switchTab('cv')">CV</button>
-                        <button class="btn-secondary" onclick="switchTab('research')">Research</button>
+                        <button class="btn-primary" onclick="switchTab('research')">Research</button>
                         <button class="btn-secondary" onclick="switchTab('publications')">Publications</button>
                         <button class="btn-secondary" onclick="switchTab('scientific-blog')">Scientific Blog</button>
                         <button class="btn-secondary" onclick="switchTab('blog')">Artistic Blog</button>
@@ -113,26 +111,6 @@
                 <div class="hero-icon">
                     <img src="assets/img/exomoonworld_2.jpeg" alt="Exomoonworld"
                         style="width: 100%; height: auto; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 4px solid white;">
-                </div>
-            </div>
-        </section>
-
-        <!-- CV -->
-        <section id="cv" class="tab-content" style="padding: 40px 0; text-align: center;">
-            <div class="container wide" style="width: 100%; max-width: 1200px; margin: 0 auto;">
-                <h2 style="margin-bottom: 30px; text-align: left; padding-left: 100px;">Curriculum Vitae</h2>
-                <p
-                    style="text-align: left; padding-left: 100px; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
-                    <a href="files/CV.pdf?v=20260715" target="_blank" class="btn-ads">
-                        <i class="fas fa-download"></i> Download CV (PDF)
-                    </a>
-                    <span style="font-size: 0.9rem; color: #666; font-style: italic;">
-                        <i class="far fa-calendar-alt"></i> (Last updated: 15/07/2026)
-                    </span>
-                </p>
-                <div class="pdf-container"
-                    style="height: auto; border: none; background: transparent; overflow: visible;">
-                    <embed src="files/CV.pdf?v=20260715" width="1000px" height="2100px" type="application/pdf">
                 </div>
             </div>
         </section>
@@ -751,6 +729,7 @@
                         <li class="sidebar-category-header"
                             style="color: var(--accent-color); font-weight: 600; margin-top: 15px; cursor: pointer;"
                             onclick="scrollToSub('blog-own-productions')">Own productions</li>
+                        <li onclick="scrollToSub('blog-sunset')">Sunset</li>
                         <li onclick="scrollToSub('blog-cd-35-2722')">CD-35 2722</li>
                         <li onclick="scrollToSub('blog-ngc6302')">NGC 6302</li>
                         <li onclick="scrollToSub('blog-exomoonworld-2')">A young massive Jupiter</li>
@@ -760,8 +739,6 @@
                         <li onclick="scrollToSub('blog-respirar')">Respirar</li>
                         <li onclick="scrollToSub('blog-vortex')">Mega Vortex</li>
                         <li onclick="scrollToSub('blog-whale')">Blue Whale</li>
-                        <li onclick="scrollToSub('blog-andes')">Polarized glasses</li>
-                        <li onclick="scrollToSub('blog-stickers')">Stickers</li>
                     </ul>
                 </aside>
                 <div class="research-main scrollable-area">
@@ -772,8 +749,19 @@
                             <h3 style="margin-top: 10px;">Own productions</h3>
                         </div>
 
+                        <!-- Sunset -->
+                        <div id="blog-sunset" style="margin-top: 40px;">
+                            <h4>Sunset</h4>
+                            <div
+                                style="border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-top: 25px; border: 1px solid var(--glass-border);">
+                                <img src="assets/img/sunset_acrilics.jpg" alt="Sunset"
+                                    style="width: 100%; height: auto; display: block;">
+                            </div>
+                            <p style="margin-top: 20px; font-style: italic; color: #555; text-align: center;">"Sunset. Acrylics"</p>
+                        </div>
+
                         <!-- CD-35 2722 -->
-                        <div id="blog-cd-35-2722" style="margin-top: 40px;">
+                        <div id="blog-cd-35-2722" style="margin-top: 60px;">
                             <h4>CD-35 2722</h4>
                             <div
                                 style="border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-top: 25px; border: 1px solid var(--glass-border);">
@@ -890,28 +878,6 @@
                             </div>
                             <p style="margin-top: 20px; font-style: italic; color: #555; text-align: center;">“Inspired
                                 by a blue whale. Watercolor.”</p>
-                        </div>
-
-                        <div id="blog-andes" style="margin-top: 60px;">
-                            <h4>Polarized glasses</h4>
-                            <div
-                                style="border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 20px;">
-                                <img src="assets/img/polarized_light_art.png" alt="Polarized Light Art"
-                                    style="width: 100%; height: auto; display: block;">
-                            </div>
-                            <p style="margin-top: 20px; font-style: italic; color: #555; text-align: center;">"Exploring
-                                the colors and patterns of polarized light."</p>
-                        </div>
-
-                        <div id="blog-stickers" style="margin-top: 60px;">
-                            <h4>Stickers</h4>
-                            <div
-                                style="border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 20px;">
-                                <img src="assets/img/Stickers_dr_palmabifani.jpg" alt="Dr. Palma-Bifani Stickers"
-                                    style="width: 100%; height: auto; display: block;">
-                            </div>
-                            <p style="margin-top: 20px; font-style: italic; color: #555; text-align: center;">
-                                "Personalized stickers celebrating the journey to becoming Dr. Palma-Bifani."</p>
                         </div>
                     </div>
                 </div>
