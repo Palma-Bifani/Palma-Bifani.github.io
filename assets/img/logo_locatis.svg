@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Locatis logo">
+  <defs>
+    <radialGradient id="locatisGrad" cx="50%" cy="46%" r="54%" fx="50%" fy="46%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#d9e7ee"/>
+      <stop offset="68%" stop-color="#3f7d99"/>
+      <stop offset="100%" stop-color="#15475e"/>
+    </radialGradient>
+    <mask id="locatisMask">
+      <rect width="200" height="200" fill="black"/>
+      <circle cx="100" cy="100" r="82" fill="white"/>
+      <circle cx="100" cy="100" r="46" fill="black"/>
+      <rect x="100" y="10" width="95" height="90" fill="black"/>
+    </mask>
+  </defs>
+  <rect x="10" y="10" width="180" height="180" fill="url(#locatisGrad)" mask="url(#locatisMask)"/>
+</svg>

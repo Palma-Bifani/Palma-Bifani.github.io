@@ -83,8 +83,8 @@
             <li class="active" data-tab="home">Home</li>
             <li data-tab="research">Research</li>
             <li data-tab="publications">Publications</li>
-            <li data-tab="scientific-blog">Scientific Blog</li>
-            <li data-tab="blog">Artistic Blog</li>
+            <li data-tab="scientific-blog">Science Gallery</li>
+            <li data-tab="blog">Art Gallery</li>
             <li data-tab="contact">Contact</li>
         </ul>
         <div class="hamburger">
@@ -104,8 +104,8 @@
                     <div class="cta-buttons">
                         <button class="btn-primary" onclick="switchTab('research')">Research</button>
                         <button class="btn-secondary" onclick="switchTab('publications')">Publications</button>
-                        <button class="btn-secondary" onclick="switchTab('scientific-blog')">Scientific Blog</button>
-                        <button class="btn-secondary" onclick="switchTab('blog')">Artistic Blog</button>
+                        <button class="btn-secondary" onclick="switchTab('scientific-blog')">Science Gallery</button>
+                        <button class="btn-secondary" onclick="switchTab('blog')">Art Gallery</button>
                     </div>
                 </div>
                 <div class="hero-icon">
@@ -118,23 +118,29 @@
         <!-- RESEARCH -->
         <section id="research" class="tab-content">
             <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 60px 40px;">
-                <h2 style="margin-bottom: 20px;">Research</h2>
-                <p style="font-size: 1.1rem; margin-bottom: 60px; color: #666;">Investigating exoplanetary atmospheres
+                <h2 style="margin-bottom: 20px; text-align: center;">Research</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 60px; color: #666; text-align: center;">Investigating exoplanetary atmospheres
                     to understand their diversity and how their properties reveal their formation and evolution
                     histories.</p>
 
                 <!-- Research Cards Grid -->
                 <div class="research-cards-grid">
 
-                    <!-- Known Exoplanets Card -->
-                    <a href="research/overview.html" class="research-card">
-                        <div class="research-card-image">
-                            <img src="assets/img/known_exoplanets.png" alt="Known Exoplanets">
+                    <!-- My tools Card (full row) -->
+                    <a href="research/my-tools.html" class="research-card research-card-featured">
+                        <div class="research-card-image research-tools-preview">
+                            <img src="assets/img/ForMoSA.png" alt="ForMoSA">
+                            <img src="assets/img/logo_optex.png" alt="Optex">
+                            <img src="assets/img/logo_exorem.png" alt="ExoREM">
+                            <img src="assets/img/logo_exok.png" alt="Exo_k">
+                            <img src="assets/img/logo_petitradtrans.jpg" alt="petitRADTRANS">
+                            <img src="assets/img/logo_orbitize.png" alt="orbitize!">
+                            <img src="assets/img/logo_exospin.png" alt="exoSpin">
+                            <img src="assets/img/logo_locatis.svg" alt="Locatis">
                         </div>
                         <div class="research-card-content">
-                            <h3>Known Exoplanets</h3>
-                            <p>A summary of the current exoplanet census and the principles of direct imaging for
-                                atmospheric characterization.</p>
+                            <h3>My tools</h3>
+                            <p>Open-source packages I develop and use under exoAtmospheres and the exoplanet community for optimization, planetary atmospheric models, and planetary system views.</p>
                         </div>
                     </a>
 
@@ -149,14 +155,15 @@
                         </div>
                     </a>
 
-                    <!-- ForMoSA Card -->
-                    <a href="research/formosa.html" class="research-card">
-                        <div class="research-card-image" style="background: #0b1021; display: flex; align-items: center; justify-content: center; padding: 20px;">
-                            <img src="assets/img/ForMoSA.png" alt="ForMoSA" style="max-height: 100%; width: auto; object-fit: contain;">
+                    <!-- Known Exoplanets Card -->
+                    <a href="research/overview.html" class="research-card">
+                        <div class="research-card-image">
+                            <img src="assets/img/known_exoplanets.png" alt="Known Exoplanets">
                         </div>
                         <div class="research-card-content">
-                            <h3>ForMoSA</h3>
-                            <p>An open-source Python tool for forward modeling and spectral analysis of directly imaged exoplanets and brown dwarfs.</p>
+                            <h3>Known Exoplanets</h3>
+                            <p>A summary of the current exoplanet census and the principles of direct imaging for
+                                atmospheric characterization.</p>
                         </div>
                     </a>
 
@@ -202,10 +209,11 @@
             <div class="research-layout">
                 <aside class="research-sidebar">
                     <h4 style="margin-bottom:15px; color:var(--accent-color); cursor: pointer;" onclick="scrollToTop()">
-                        Publications</h4>
+                        First author publications</h4>
                     <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 10px 0 20px 0;">
                     <ul>
-                        <li class="active-sub" onclick="scrollToSub('pub-formosa-2026')">ForMoSA Collaboration (2026)</li>
+                        <li class="active-sub" onclick="scrollToSub('pub-micado-2026')">Palma-Bifani et al. (2026) (preprint)</li>
+                        <li onclick="scrollToSub('pub-formosa-2026')">ForMoSA Collaboration (2026)</li>
                         <li onclick="scrollToSub('pub-thesis')">PhD Thesis</li>
                         <li onclick="scrollToSub('pub-2025')">Palma-Bifani et al. (2025)</li>
                         <li onclick="scrollToSub('pub-2024')">Palma-Bifani et al. (2024)</li>
@@ -216,11 +224,28 @@
                 </aside>
                 <div class="research-main scrollable-area">
                     <div id="pub-main" class="research-section">
-                        <p style="margin-top: 10px; font-weight: 600;">Full list of publications at: <a
+                        <h3 style="margin-top: 10px; margin-bottom: 10px;">First author publications</h3>
+                        <p style="font-weight: 600;">Full list of publications at: <a
                                 href="https://ui.adsabs.harvard.edu/public-libraries/aZY9kq11She8riVcy0YJUA"
-                                target="_blank">ADS Library</a></p>
+                                target="_blank">SciX</a></p>
 
-                        <div id="pub-formosa-2026" class="pub-card" style="margin-top: 40px;">
+                        <div id="pub-micado-2026" class="pub-card" style="margin-top: 40px;">
+                            <div class="pub-thumb">
+                                <img src="assets/img/thumb_palma_bifani_micado_2026.jpg"
+                                    alt="Palma-Bifani et al. 2026 MICADO Thumbnail">
+                            </div>
+                            <div class="pub-info">
+                                <h4>Exoplanet atmospheric characterization with ELT/MICADO through simulated long-slit spectroscopy of AF Lep b</h4>
+                                <div class="pub-authors">P. Palma-Bifani, P. Requeijo, P. Baudoz, G. Chauvin, E. Huby, A. Radcliffe, A. Denis, B. Charnay, M. Ravet, Y. Clenet, and M. Bonnefoy</div>
+                                <div class="pub-meta">Astronomy & Astrophysics, accepted (arXiv:2612.37662, preprint), 2026</div>
+                                <a href="https://scixplorer.org/abs/2026arXiv261237662P/abstract" target="_blank"
+                                    class="btn-ads">
+                                    <i class="fas fa-external-link-alt"></i> SciXplorer
+                                </a>
+                            </div>
+                        </div>
+
+                        <div id="pub-formosa-2026" class="pub-card">
                             <div class="pub-thumb">
                                 <img src="assets/img/thumb_palma_bifani_formosa_2026.png" alt="ForMoSA Collaboration 2026 Thumbnail">
                             </div>
@@ -344,12 +369,12 @@
             </div>
         </section>
 
-        <!-- SCIENTIFIC BLOG -->
+        <!-- SCIENCE GALLERY -->
         <section id="scientific-blog" class="tab-content">
             <div class="research-layout">
                 <aside class="research-sidebar">
                     <h4 style="margin-bottom:15px; color:var(--accent-color); cursor: pointer;" onclick="scrollToTop()">
-                        Scientific Blog</h4>
+                        Science Gallery</h4>
                     <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 10px 0 20px 0;">
                     <ul>
                         <li onclick="scrollToSub('sci-grenoble-porto-granada-2026')">Grenoble-Porto-Granada, 2026</li>
@@ -718,17 +743,15 @@
             </div>
         </section>
 
-        <!-- ARTISTIC BLOG -->
+        <!-- ART GALLERY -->
         <section id="blog" class="tab-content">
             <div class="research-layout">
                 <aside class="research-sidebar">
                     <h4 style="margin-bottom:15px; color:var(--accent-color); cursor: pointer;" onclick="scrollToTop()">
-                        Artistic Blog</h4>
+                        Art Gallery</h4>
                     <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 10px 0 20px 0;">
                     <ul>
-                        <li class="sidebar-category-header"
-                            style="color: var(--accent-color); font-weight: 600; margin-top: 15px; cursor: pointer;"
-                            onclick="scrollToSub('blog-own-productions')">Own productions</li>
+                        <li onclick="scrollToSub('blog-comet')">Comet</li>
                         <li onclick="scrollToSub('blog-sunset')">Sunset</li>
                         <li onclick="scrollToSub('blog-cd-35-2722')">CD-35 2722</li>
                         <li onclick="scrollToSub('blog-ngc6302')">NGC 6302</li>
@@ -743,14 +766,25 @@
                 </aside>
                 <div class="research-main scrollable-area">
                     <div id="blog-dreaming" class="research-section">
-                        <!-- OWN PRODUCTIONS -->
+                        <!-- Own productions note -->
                         <div id="blog-own-productions" class="research-section"
                             style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
-                            <h3 style="margin-top: 10px;">Own productions</h3>
+                            <p style="margin-top: 10px; color: #666; font-style: italic;">All works shown here are my own productions.</p>
+                        </div>
+
+                        <!-- Comet -->
+                        <div id="blog-comet" style="margin-top: 40px;">
+                            <h4>Comet</h4>
+                            <div
+                                style="border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-top: 25px; border: 1px solid var(--glass-border);">
+                                <img src="assets/img/comet_acrylics.jpg" alt="Comet"
+                                    style="width: 100%; height: auto; display: block;">
+                            </div>
+                            <p style="margin-top: 20px; font-style: italic; color: #555; text-align: center;">"Comet. Acrylics"</p>
                         </div>
 
                         <!-- Sunset -->
-                        <div id="blog-sunset" style="margin-top: 40px;">
+                        <div id="blog-sunset" style="margin-top: 60px;">
                             <h4>Sunset</h4>
                             <div
                                 style="border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-top: 25px; border: 1px solid var(--glass-border);">
@@ -940,11 +974,8 @@
                             </a>
                         </p>
 
-                        <p style="margin-top: 10px; font-size: 1.1rem;">
-                            <a href="https://das.uchile.cl/integrantes/paulina-palma-bifani/?lang=en" target="_blank"
-                                style="font-weight: 600;">
-                                DAS, Universidad de Chile (2020-2021)
-                            </a>
+                        <p style="margin-top: 10px; font-size: 1.1rem; font-weight: 600;">
+                            DAS, Universidad de Chile (2020-2021)
                         </p>
                     </div>
                 </div>

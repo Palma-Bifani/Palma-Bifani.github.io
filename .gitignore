@@ -1,0 +1,4 @@
+# Ignore PowerPoint source and lock files
+*.pptx
+~$*.pptx
+~$*

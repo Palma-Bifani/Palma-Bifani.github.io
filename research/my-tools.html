@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My tools | Pauli Palma Bifani</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/research-cards.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tools-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 18px 24px;
+            margin-bottom: 45px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .org-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111111;
+            text-decoration: none;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        .org-link:hover {
+            color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        .org-link .org-url {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #666;
+            border-left: 1px solid var(--glass-border);
+            padding-left: 10px;
+        }
+
+        .tools-legend {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .role-diamond {
+            width: 14px;
+            height: 14px;
+            transform: rotate(45deg);
+            border: 2px solid #1a2433;
+            flex-shrink: 0;
+            border-radius: 1px;
+        }
+
+        .role-diamond.develop {
+            background: #d9edd2;
+            border-color: #2f5e24;
+        }
+
+        .role-diamond.use {
+            background: #cfe5f5;
+            border-color: #1c4e73;
+        }
+
+        .tools-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 54px;
+        }
+
+        .tools-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .tools-col-title {
+            width: 100%;
+            max-width: 840px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-align: center;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--glass-border);
+            margin: 0 !important;
+        }
+
+        .tools-sub-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #777;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin: 8px 0 -8px 0 !important;
+        }
+
+        .tools-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            width: 100%;
+        }
+
+        .tool-card {
+            position: relative;
+            width: 260px;
+            min-height: 255px;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 28px 20px 22px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            box-sizing: border-box;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent-color);
+        }
+
+        .tool-card .role-diamond {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 13px;
+            height: 13px;
+        }
+
+        .tool-logo-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 180px;
+            height: 130px;
+            margin: 0 auto 14px auto;
+            position: relative;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: transform 0.25s ease;
+        }
+
+        a.tool-logo-link:hover {
+            transform: scale(1.06);
+        }
+
+        .tool-logo-link img {
+            max-width: 100%;
+            max-height: 120px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .tool-ext-badge {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(11, 16, 33, 0.82);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.68rem;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        a.tool-logo-link:hover .tool-ext-badge,
+        .tool-card:hover a.tool-logo-link .tool-ext-badge {
+            opacity: 1;
+        }
+
+        .tool-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 3px;
+        }
+
+        .tool-ref {
+            font-size: 0.88rem;
+            color: #666;
+        }
+
+        .tool-status {
+            margin-top: 6px;
+            font-size: 0.78rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        .tool-sticker {
+            position: absolute;
+            top: -13px;
+            left: -10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #db8658;
+            color: #ffffff !important;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            padding: 5px 11px;
+            border-radius: 999px;
+            text-decoration: none;
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(219, 134, 88, 0.4);
+            transform: rotate(-6deg);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            z-index: 2;
+            white-space: nowrap;
+        }
+
+        .tool-sticker:hover {
+            background: #b33939;
+            transform: rotate(-2deg) scale(1.06);
+            box-shadow: 0 6px 16px rgba(179, 57, 57, 0.4);
+            color: #ffffff !important;
+        }
+
+        @media (max-width: 640px) {
+            .tool-card {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .org-link .org-url {
+                display: none;
+            }
+
+            .tools-header-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Icons (Space Feel) -->
+    <div class="bg-icons">
+        <!-- Top Left Cluster (Lowered) -->
+        <i class="fas fa-star bg-icon" style="top: 15%; left: 5%; font-size: 0.5rem; opacity: 0.1;"></i>
+        <i class="fas fa-star bg-icon" style="top: 18%; left: 8%; font-size: 0.3rem; opacity: 0.08;"></i>
+        <i class="fas fa-star bg-icon" style="top: 22%; left: 4%; font-size: 0.7rem; opacity: 0.06;"></i>
+        <i class="fas fa-star bg-icon" style="top: 16%; left: 10%; font-size: 0.4rem; opacity: 0.07;"></i>
+        <i class="fas fa-star bg-icon" style="top: 25%; left: 6%; font-size: 0.6rem; opacity: 0.05;"></i>
+        <i class="fas fa-star bg-icon" style="top: 14%; left: 3%; font-size: 0.9rem; opacity: 0.09;"></i>
+        <i class="fas fa-star bg-icon" style="top: 20%; left: 12%; font-size: 0.3rem; opacity: 0.04;"></i>
+        <i class="fas fa-star bg-icon" style="top: 28%; left: 7%; font-size: 0.5rem; opacity: 0.05;"></i>
+        <i class="fas fa-star bg-icon" style="top: 30%; left: 4%; font-size: 0.4rem; opacity: 0.06;"></i>
+        <i class="fas fa-star bg-icon" style="top: 19%; left: 1%; font-size: 0.6rem; opacity: 0.05;"></i>
+
+        <!-- Top Right Cluster (Lowered) -->
+        <i class="fas fa-star bg-icon" style="top: 15%; right: 5%; font-size: 0.8rem; opacity: 0.09;"></i>
+        <i class="fas fa-star bg-icon" style="top: 19%; right: 9%; font-size: 0.4rem; opacity: 0.06;"></i>
+        <i class="fas fa-star bg-icon" style="top: 16%; right: 12%; font-size: 0.3rem; opacity: 0.05;"></i>
+        <i class="fas fa-star bg-icon" style="top: 22%; right: 7%; font-size: 0.6rem; opacity: 0.08;"></i>
+        <i class="fas fa-star bg-icon" style="top: 25%; right: 4%; font-size: 0.5rem; opacity: 0.07;"></i>
+        <i class="fas fa-star bg-icon" style="top: 14%; right: 2%; font-size: 0.7rem; opacity: 0.1;"></i>
+        <i class="fas fa-star bg-icon" style="top: 28%; right: 8%; font-size: 0.3rem; opacity: 0.04;"></i>
+        <i class="fas fa-star bg-icon" style="top: 32%; right: 5%; font-size: 0.6rem; opacity: 0.05;"></i>
+        <i class="fas fa-star bg-icon" style="top: 17%; right: 15%; font-size: 0.4rem; opacity: 0.06;"></i>
+        <i class="fas fa-star bg-icon" style="top: 21%; right: 11%; font-size: 0.5rem; opacity: 0.07;"></i>
+
+        <!-- Bottom Left Cluster -->
+        <i class="fas fa-star bg-icon" style="bottom: 8%; left: 5%; font-size: 0.9rem; opacity: 0.08;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 15%; left: 9%; font-size: 0.4rem; opacity: 0.07;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 12%; left: 12%; font-size: 0.3rem; opacity: 0.04;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 20%; left: 6%; font-size: 0.6rem; opacity: 0.06;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 5%; left: 15%; font-size: 0.5rem; opacity: 0.05;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 10%; left: 2%; font-size: 0.7rem; opacity: 0.09;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 22%; left: 10%; font-size: 0.4rem; opacity: 0.05;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 25%; left: 4%; font-size: 0.3rem; opacity: 0.06;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 16%; left: 18%; font-size: 0.5rem; opacity: 0.04;"></i>
+
+        <!-- Bottom Right Cluster -->
+        <i class="fas fa-star bg-icon" style="bottom: 10%; right: 5%; font-size: 0.8rem; opacity: 0.08;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 14%; right: 10%; font-size: 0.4rem; opacity: 0.06;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 18%; right: 7%; font-size: 0.5rem; opacity: 0.07;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 8%; right: 15%; font-size: 0.3rem; opacity: 0.05;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 20%; right: 12%; font-size: 0.4rem; opacity: 0.06;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 5%; right: 20%; font-size: 0.6rem; opacity: 0.07;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 25%; right: 6%; font-size: 0.5rem; opacity: 0.05;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 12%; right: 2%; font-size: 0.7rem; opacity: 0.09;"></i>
+        <i class="fas fa-star bg-icon" style="bottom: 28%; right: 9%; font-size: 0.3rem; opacity: 0.04;"></i>
+
+        <!-- One Shooting Star (Upper Right & Smaller) -->
+        <i class="fas fa-meteor bg-icon"
+            style="top: 10%; right: 5%; font-size: 2rem; opacity: 0.06; transform: rotate(15deg);"></i>
+
+        <!-- One Moon (Moved Further Left) -->
+        <i class="fas fa-moon bg-icon"
+            style="top: 60%; left: 10%; font-size: 8rem; opacity: 0.04; transform: rotate(-20deg);"></i>
+    </div>
+
+    <!-- Simple Navigation -->
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='../index.html#research'" style="cursor: pointer;">Paulina Palma
+            Bifani</div>
+        <a href="../index.html#research" style="color: white; text-decoration: none; padding: 10px 20px;">
+            <i class="fas fa-arrow-left"></i> Back to Research
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content-container">
+        <div class="container" style="max-width: 1150px; margin: 0 auto; padding: 80px 40px;">
+
+            <h2 style="color: var(--accent-color); margin-top: 0; margin-bottom: 14px; text-align: center;">My tools</h2>
+            <p style="font-size: 1.08rem; color: #555; margin-bottom: 12px; line-height: 1.7; text-align: center;">
+                An overview of the open-source packages I develop and use for atmospheric characterization,
+                optimization, and planetary system analysis.
+            </p>
+            <p style="font-size: 1.02rem; color: #555; margin-bottom: 30px; line-height: 1.7; text-align: center;">
+                <a href="https://github.com/exoAtmospheres" target="_blank" rel="noopener noreferrer"
+                    style="font-weight: 600;">exoAtmospheres</a> is a collaborative GitHub organization where I work
+                with my students as well as an international network across Chile, France, Germany, the USA, and beyond.
+            </p>
+
+            <!-- exoAtmospheres Header & Legend -->
+            <div class="tools-header-bar">
+                <a href="https://github.com/exoAtmospheres" target="_blank" rel="noopener noreferrer" class="org-link">
+                    <i class="fab fa-github"></i>
+                    <span>exoAtmospheres</span>
+                    <span class="org-url">github.com/exoAtmospheres</span>
+                </a>
+                <div class="tools-legend">
+                    <span class="legend-item">
+                        <span class="role-diamond develop" aria-hidden="true"></span>
+                        I develop it
+                    </span>
+                    <span class="legend-item">
+                        <span class="role-diamond use" aria-hidden="true"></span>
+                        I use it
+                    </span>
+                </div>
+            </div>
+
+            <p style="font-size: 1rem; color: #666; margin-top: -22px; margin-bottom: 42px; text-align: center; font-style: italic;">
+                Click on each logo to open its documentation.
+            </p>
+
+            <!-- Tools Diagram Sections (vertical flow, uniform card size) -->
+            <div class="tools-sections">
+
+                <!-- Section 1: Minimization / Optimization -->
+                <section class="tools-section">
+                    <h3 class="tools-col-title">Minimization / Optimization</h3>
+                    <div class="tools-row">
+                        <!-- ForMoSA -->
+                        <div class="tool-card">
+                            <a href="formosa.html" class="tool-sticker" title="Read a bit of ForMoSA history">
+                                <i class="fas fa-book-open"></i> About &amp; history
+                            </a>
+                            <span class="role-diamond develop" title="I develop it"></span>
+                            <a href="https://formosa.readthedocs.io/en/latest/installation.html" target="_blank"
+                                rel="noopener noreferrer" class="tool-logo-link" title="Open ForMoSA documentation">
+                                <img src="../assets/img/ForMoSA.png" alt="ForMoSA logo">
+                                <span class="tool-ext-badge"><i class="fas fa-external-link-alt"></i></span>
+                            </a>
+                            <div class="tool-name">ForMoSA</div>
+                            <div class="tool-ref">(Collaboration et al. 2026)</div>
+                        </div>
+
+                        <!-- Optex -->
+                        <div class="tool-card">
+                            <span class="role-diamond develop" title="I develop it"></span>
+                            <div class="tool-logo-link">
+                                <img src="../assets/img/logo_optex.png" alt="Optex logo">
+                            </div>
+                            <div class="tool-name">Optex</div>
+                            <div class="tool-ref">(Palma-Bifani et al.)</div>
+                            <div class="tool-status">Documentation link coming soon</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Planetary atmospheric models -->
+                <section class="tools-section">
+                    <h3 class="tools-col-title">Planetary atmospheric models</h3>
+                    <div class="tools-row">
+                        <!-- ExoREM -->
+                        <div class="tool-card">
+                            <span class="role-diamond use" title="I use it"></span>
+                            <a href="https://lesia.obspm.fr/exorem/" target="_blank" rel="noopener noreferrer"
+                                class="tool-logo-link" title="Open ExoREM page at LESIA">
+                                <img src="../assets/img/logo_exorem.png" alt="ExoREM logo">
+                                <span class="tool-ext-badge"><i class="fas fa-external-link-alt"></i></span>
+                            </a>
+                            <div class="tool-name">ExoREM</div>
+                            <div class="tool-ref">(Charnay et al. 2018)</div>
+                        </div>
+
+                        <!-- Exo_k -->
+                        <div class="tool-card">
+                            <span class="role-diamond use" title="I use it"></span>
+                            <a href="https://perso.astrophy.u-bordeaux.fr/~jleconte/exo_k-doc/tutorial-exo_k.html"
+                                target="_blank" rel="noopener noreferrer" class="tool-logo-link"
+                                title="Open Exo_k documentation">
+                                <img src="../assets/img/logo_exok.png" alt="Exo_k logo">
+                                <span class="tool-ext-badge"><i class="fas fa-external-link-alt"></i></span>
+                            </a>
+                            <div class="tool-name">Exo_k</div>
+                            <div class="tool-ref">(Leconte 2021)</div>
+                        </div>
+
+                        <!-- petitRADTRANS -->
+                        <div class="tool-card">
+                            <span class="role-diamond use" title="I use it"></span>
+                            <a href="https://petitradtrans.readthedocs.io/" target="_blank" rel="noopener noreferrer"
+                                class="tool-logo-link" title="Open petitRADTRANS documentation">
+                                <img src="../assets/img/logo_petitradtrans.jpg" alt="petitRADTRANS logo">
+                                <span class="tool-ext-badge"><i class="fas fa-external-link-alt"></i></span>
+                            </a>
+                            <div class="tool-name">petitRADTRANS</div>
+                            <div class="tool-ref">(Mollière et al. 2019)</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Planetary system views -->
+                <section class="tools-section">
+                    <h3 class="tools-col-title">Planetary system views</h3>
+
+                    <h4 class="tools-sub-title">Orbital analysis</h4>
+                    <div class="tools-row">
+                        <!-- orbitize! -->
+                        <div class="tool-card">
+                            <span class="role-diamond use" title="I use it"></span>
+                            <a href="https://orbitize.readthedocs.io/en/latest/" target="_blank"
+                                rel="noopener noreferrer" class="tool-logo-link" title="Open orbitize! documentation">
+                                <img src="../assets/img/logo_orbitize.png" alt="orbitize! logo">
+                                <span class="tool-ext-badge"><i class="fas fa-external-link-alt"></i></span>
+                            </a>
+                            <div class="tool-name">orbitize!</div>
+                            <div class="tool-ref">(Blunt et al. 2019)</div>
+                        </div>
+
+                        <!-- exoSpin -->
+                        <div class="tool-card">
+                            <span class="role-diamond develop" title="I develop it"></span>
+                            <a href="https://exospin.readthedocs.io/" target="_blank" rel="noopener noreferrer"
+                                class="tool-logo-link" title="Open exoSpin documentation">
+                                <img src="../assets/img/logo_exospin.png" alt="exoSpin logo">
+                                <span class="tool-ext-badge"><i class="fas fa-external-link-alt"></i></span>
+                            </a>
+                            <div class="tool-name">exoSpin</div>
+                            <div class="tool-ref">(Palma-Bifani)</div>
+                        </div>
+                    </div>
+
+                    <h4 class="tools-sub-title">Yields</h4>
+                    <div class="tools-row">
+                        <!-- Locatis -->
+                        <div class="tool-card">
+                            <span class="role-diamond develop" title="I develop it"></span>
+                            <div class="tool-logo-link">
+                                <img src="../assets/img/logo_locatis.svg" alt="Locatis logo">
+                            </div>
+                            <div class="tool-name">Locatis</div>
+                            <div class="tool-ref">(Carrión-González et al.)</div>
+                            <div class="tool-status">Documentation link coming soon</div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Back Button -->
+            <div style="margin-top: 60px; text-align: center;">
+                <a href="../index.html#research" class="btn-primary"
+                    style="display: inline-block; padding: 12px 30px; background: var(--accent-color); color: white; border-radius: 4px; text-decoration: none; font-weight: 600;">
+                    <i class="fas fa-arrow-left"></i> Back to Research
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+
+</html>
